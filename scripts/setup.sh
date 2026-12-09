@@ -67,6 +67,7 @@ setup_dirs() {
     adguard-home) dirs=(work conf) ;;
     audiobookshelf) dirs=(config metadata audiobooks podcasts) ;;
     authentik)    dirs=(postgres data/media custom-templates certs) ;;
+    backrest)     dirs=(config data cache tmp ssh certs repos staging restore) ;;
     monitoring)   dirs=(prometheus/data grafana/data) ;;
     n8n)          dirs=(postgres data) ;;
     uptime-kuma)  dirs=(data) ;;
@@ -107,7 +108,7 @@ setup_service() {
   echo ""
 }
 
-services=(activepieces adguard-home audiobookshelf authentik changedetection diun floppy forgejo forgejo-runner homarr immich immichframe jellyfin karakeep kavita monitoring n8n navidrome paperless-ngx spoolman uptime-kuma)
+services=(activepieces adguard-home audiobookshelf authentik backrest changedetection diun floppy forgejo forgejo-runner homarr immich immichframe jellyfin karakeep kavita monitoring n8n navidrome paperless-ngx spoolman uptime-kuma)
 
 if [[ $# -gt 0 ]]; then
   for arg in "$@"; do

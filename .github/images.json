@@ -28,6 +28,14 @@
     "jq_filter": ".tag_name | ltrimstr(\"version/\")"
   },
   {
+    "name": "backrest",
+    "image": "ghcr.io/garethgeorge/backrest",
+    "github_repo": "garethgeorge/backrest",
+    "file": "backrest/docker-compose.yml",
+    "jq_filter": ".tag_name",
+    "extra_images": "hardened-stacks/backrest"
+  },
+  {
     "name": "changedetection",
     "image": "ghcr.io/dgtlmoon/changedetection.io",
     "github_repo": "dgtlmoon/changedetection.io",

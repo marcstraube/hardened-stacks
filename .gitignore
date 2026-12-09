@@ -18,3 +18,8 @@
 **/consume/
 **/prometheus/data/
 **/n8n-task-runners.json
+backrest/tmp/
+backrest/ssh/
+backrest/repos/
+backrest/staging/
+backrest/restore/

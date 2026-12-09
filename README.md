@@ -22,6 +22,7 @@ consistent security practices out of the box.
 | [adguard-home](adguard-home/)       | DNS ad blocker               | Host network (UI: 3001) | [adguard.com](https://adguard.com/adguard-home/overview.html)                                          |
 | [audiobookshelf](audiobookshelf/)   | Audiobook and podcast server | 13378                   | [audiobookshelf.org](https://www.audiobookshelf.org/docs)                                              |
 | [authentik](authentik/)             | Identity provider / SSO      | 9000                    | [goauthentik.io](https://docs.goauthentik.io/)                                                         |
+| [backrest](backrest/)               | Backups with restic (web UI) | 9898                    | [garethgeorge.github.io](https://garethgeorge.github.io/backrest/)                                     |
 | [changedetection](changedetection/) | Website change monitoring    | 5050                    | [github.com](https://github.com/dgtlmoon/changedetection.io/wiki)                                      |
 | [diun](diun/)                       | Docker image update notifier | —                       | [crazymax.dev](https://crazymax.dev/diun/)                                                             |
 | [floppy](floppy/)                   | Media tracker                | 8010                    | [github.com](https://github.com/dannyvfilms/Floppy/wiki)                                               |
@@ -98,6 +99,7 @@ All stacks bind to `127.0.0.1` and require a reverse proxy for access.
 | adguard-home    | 1 (UI: 3001)             | Yes          | 300s    |
 | audiobookshelf  | 1                        | Yes          | 300s    |
 | authentik       | 1                        | Yes          | 300s    |
+| backrest        | 1                        | No           | 300s    |
 | changedetection | 1                        | Yes          | 300s    |
 | diun            | —                        | —            | —       |
 | floppy          | 1                        | Yes          | 300s    |
