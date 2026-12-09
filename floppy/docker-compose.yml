@@ -70,7 +70,7 @@ services:
         max-file: "3"
 
   floppy:
-    image: ghcr.io/dannyvfilms/floppy:26.11.19
+    image: ghcr.io/dannyvfilms/floppy:26.12.5
     container_name: floppy
     restart: unless-stopped
     # supervisord starts as root and runs the app as PUID/PGID, so

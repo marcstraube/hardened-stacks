@@ -27,7 +27,7 @@ services:
         max-file: "3"
 
   homarr:
-    image: ghcr.io/homarr-labs/homarr:v2.14.0
+    image: ghcr.io/homarr-labs/homarr:v2.16.0
     container_name: homarr
     restart: unless-stopped
     cap_drop:
