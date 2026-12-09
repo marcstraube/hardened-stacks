@@ -173,6 +173,9 @@ Before updating a stack:
 3. Update the version in `docker-compose.yml` and run `./stacks deploy <stack>`.
 4. Check the logs until migrations have finished.
 
+Updates that need manual steps beyond this, such as new required settings, are listed in
+[MIGRATION.md](MIGRATION.md).
+
 ### Postgres
 
 Each stack uses the Postgres major version its application supports or ships in its official setup. Minor
