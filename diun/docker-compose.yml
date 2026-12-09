@@ -3,7 +3,10 @@ name: diun
 
 services:
   docker-socket-proxy:
-    image: tecnativa/docker-socket-proxy:v0.4.2
+    # Upstream only publishes rolling tags (lts, latest, 3.4) since v0.6.0, so the
+    # image is pinned by digest. Diun reports new 3.4 builds; bump the digest by
+    # hand after reading the release notes.
+    image: tecnativa/docker-socket-proxy:3.4@sha256:176254e4ac5b6d95baa498748b832b7473708154724c5208fbb788efa38a5c28
     container_name: diun-socket-proxy
     restart: unless-stopped
     security_opt:
