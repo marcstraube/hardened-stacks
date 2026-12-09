@@ -56,7 +56,8 @@ deploy_service() {
   local env_args=()
   [[ -n "$docker_host" ]] && env_args=("DOCKER_HOST=$docker_host")
 
-  env "${env_args[@]}" docker compose -f "$dir/docker-compose.yml" pull
+  # Locally built images (e.g. backrest) are built by `up` when missing
+  env "${env_args[@]}" docker compose -f "$dir/docker-compose.yml" pull --ignore-buildable
   remove_outdated "$dir/docker-compose.yml" "${env_args[@]}"
   env "${env_args[@]}" docker compose -f "$dir/docker-compose.yml" up -d
   echo "  done"
@@ -70,7 +71,7 @@ if git -C "$ROOT_DIR" remote get-url origin &>/dev/null; then
   echo ""
 fi
 
-services=(activepieces adguard-home audiobookshelf authentik changedetection diun floppy forgejo forgejo-runner homarr immich immichframe jellyfin karakeep kavita monitoring n8n navidrome paperless-ngx spoolman uptime-kuma)
+services=(activepieces adguard-home audiobookshelf authentik backrest changedetection diun floppy forgejo forgejo-runner homarr immich immichframe jellyfin karakeep kavita monitoring n8n navidrome paperless-ngx spoolman uptime-kuma)
 
 if [[ $# -gt 0 ]]; then
   for arg in "$@"; do

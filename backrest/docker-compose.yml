@@ -1,0 +1,69 @@
+---
+name: backrest
+
+services:
+  backrest:
+    # Built locally from the upstream image plus rsync, see Dockerfile. Compose
+    # builds it when the tag is missing, i.e. after a version bump.
+    image: hardened-stacks/backrest:v1.14.1
+    build:
+      context: .
+      args:
+        base_image: ghcr.io/garethgeorge/backrest:v1.14.1
+    container_name: backrest
+    # restic stores the hostname in every snapshot
+    hostname: backrest
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    # Runs as root, so that it can read all stack data and keep owners and
+    # permissions when pulling into staging (rsync -a --numeric-ids) and when
+    # restoring. No other capabilities.
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+    mem_limit: 2g
+    read_only: true
+    labels:
+      # Local image, not in any registry; updates come from .github/images.json
+      diun.enable: "false"
+    ports:
+      - "127.0.0.1:${BACKREST_PORT:-9898}:9898"
+    environment:
+      TZ: Europe/Berlin
+      BACKREST_PORT: 0.0.0.0:9898
+      BACKREST_DATA: /data
+      BACKREST_CONFIG: /config/config.json
+      XDG_CACHE_HOME: /cache
+      # restic writes temporary pack files here, too large for a tmpfs
+      TMPDIR: /tmp
+      # Private CAs in ./certs are trusted in addition to the public ones
+      SSL_CERT_DIR: /etc/ssl/certs:/certs
+    volumes:
+      # config.json, includes the repository passwords
+      - ./config:/config
+      # Operation log and the index of snapshots
+      - ./data:/data
+      - ./cache:/cache
+      - ./tmp:/tmp
+      # SSH key, known_hosts and config for the rsync hooks
+      - ./ssh:/root/.ssh:ro
+      - ./certs:/certs:ro
+      - ${BACKUP_SOURCE:-..}:/source:ro
+      - ${REPO_DIR:-./repos}:/repos
+      - ${STAGING_DIR:-./staging}:/staging
+      - ${RESTORE_DIR:-./restore}:/restore
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:9898/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
