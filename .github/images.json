@@ -57,14 +57,6 @@
     "jq_filter": ".tag_name | ltrimstr(\"docker-v\") + \"-dind\""
   },
   {
-    "name": "docker-socket-proxy",
-    "image": "tecnativa/docker-socket-proxy",
-    "github_repo": "Tecnativa/docker-socket-proxy",
-    "file": "diun/docker-compose.yml",
-    "jq_filter": ".tag_name",
-    "extra_files": "homarr/docker-compose.yml"
-  },
-  {
     "name": "floppy",
     "image": "ghcr.io/dannyvfilms/floppy",
     "github_repo": "dannyvfilms/Floppy",

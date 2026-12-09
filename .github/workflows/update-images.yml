@@ -48,13 +48,20 @@ jobs:
               | sed "s|.*${image}:||" | tr -d ' "')
 
             # Get latest version from API
-            if [ "$api" = "codeberg" ]; then
+            # Forgejo/Gitea's releases/latest is the most recently published
+            # release, which can be a backport to an older major version.
+            # Take the highest version among stable releases instead.
+            if [ "$api" = "codeberg" ] || [ "$api" = "forgejo" ]; then
+              if [ "$api" = "codeberg" ]; then
+                api_base="https://codeberg.org/api/v1"
+              else
+                api_base="https://code.forgejo.org/api/v1"
+              fi
               LATEST=$(curl -sf \
-                "https://codeberg.org/api/v1/repos/${github_repo}/releases/latest" \
-                | jq -r "$jq_filter")
-            elif [ "$api" = "forgejo" ]; then
-              LATEST=$(curl -sf \
-                "https://code.forgejo.org/api/v1/repos/${github_repo}/releases/latest" \
+                "${api_base}/repos/${github_repo}/releases?limit=50" \
+                | jq -c '[.[] | select(.draft == false and .prerelease == false)]
+                    | max_by(.tag_name | ltrimstr("v") | split(".")
+                        | map(tonumber? // 0))' \
                 | jq -r "$jq_filter")
             elif [ "$api" = "releases-list" ]; then
               LATEST=$(gh api "repos/${github_repo}/releases" \
