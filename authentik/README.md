@@ -26,6 +26,8 @@ Uploaded files are served under `/files/` (before 2025.12: `/media/`).
   latest patch version of each line. Skipping a line is not supported.
 - **Downgrades are not possible** — back up the database (`pg_dump`) before every upgrade.
 - After the last step, run `ANALYZE;` on the database.
+- Since 2026.11, authentik does not start without a base URL: set `AUTHENTIK_URL` in `.env`. See
+  [MIGRATION.md](../MIGRATION.md#authentik-202611-breaking) for the upgrade from 2026.8.
 
 Forwarded headers are only trusted from `AUTHENTIK_LISTEN__TRUSTED_PROXY_CIDRS` (default: private
 networks). If the reverse proxy connects from another address, set it explicitly.

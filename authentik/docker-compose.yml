@@ -42,7 +42,7 @@ services:
         max-file: "3"
 
   server:
-    image: ghcr.io/goauthentik/server:2026.8.7
+    image: ghcr.io/goauthentik/server:2026.11.0
     container_name: authentik-server
     restart: unless-stopped
     user: "${PUID:-1000}:${PGID:-1000}"
@@ -64,6 +64,8 @@ services:
       AUTHENTIK_POSTGRESQL__USER: authentik
       AUTHENTIK_POSTGRESQL__PASSWORD: ${POSTGRES_PASSWORD}
       AUTHENTIK_SECRET_KEY: ${AUTHENTIK_SECRET_KEY}
+      # Required since 2026.11: authentik does not start without a base URL
+      AUTHENTIK_WEB__BASE_URL: ${AUTHENTIK_URL:?AUTHENTIK_URL is not set in .env}
     volumes:
       # Uploaded files (icons, branding) live in data/media since 2025.12
       - ./data:/data
@@ -78,7 +80,7 @@ services:
         max-file: "3"
 
   worker:
-    image: ghcr.io/goauthentik/server:2026.8.7
+    image: ghcr.io/goauthentik/server:2026.11.0
     container_name: authentik-worker
     restart: unless-stopped
     user: "${PUID:-1000}:${PGID:-1000}"
@@ -98,6 +100,8 @@ services:
       AUTHENTIK_POSTGRESQL__USER: authentik
       AUTHENTIK_POSTGRESQL__PASSWORD: ${POSTGRES_PASSWORD}
       AUTHENTIK_SECRET_KEY: ${AUTHENTIK_SECRET_KEY}
+      # Required since 2026.11: authentik does not start without a base URL
+      AUTHENTIK_WEB__BASE_URL: ${AUTHENTIK_URL:?AUTHENTIK_URL is not set in .env}
     volumes:
       # Uploaded files (icons, branding) live in data/media since 2025.12
       - ./data:/data
