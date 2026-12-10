@@ -70,7 +70,7 @@ services:
         max-file: "3"
 
   activepieces:
-    image: activepieces/activepieces:0.93.0
+    image: activepieces/activepieces:0.94.0-hotfix.1
     container_name: activepieces
     restart: unless-stopped
     security_opt:

@@ -3,7 +3,7 @@ name: karakeep
 
 services:
   meilisearch:
-    image: getmeili/meilisearch:v1.58.0
+    image: getmeili/meilisearch:v1.60.0
     container_name: karakeep-meilisearch
     restart: unless-stopped
     security_opt:
@@ -57,7 +57,7 @@ services:
         max-file: "3"
 
   karakeep:
-    image: ghcr.io/karakeep-app/karakeep:0.35.0
+    image: ghcr.io/karakeep-app/karakeep:0.36.0
     container_name: karakeep
     restart: unless-stopped
     security_opt:
