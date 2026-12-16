@@ -1,5 +1,23 @@
 # Changelog
 
+## [3.0.0](https://github.com/marcstraube/hardened-stacks/compare/v2.1.0...v3.0.0) (2026-12-09)
+
+
+### ⚠ BREAKING CHANGES
+
+* **authentik:** authentik must be updated to 2026.8.7 first, and AUTHENTIK_URL must be set in .env before updating. See MIGRATION.md.
+
+### Features
+
+* **authentik:** update to 2026.11.0 ([#32](https://github.com/marcstraube/hardened-stacks/issues/32)) ([32f5c54](https://github.com/marcstraube/hardened-stacks/commit/32f5c54bbf91e055cdc1330b55c36992e9b88c22))
+* **backrest:** add new stack ([#27](https://github.com/marcstraube/hardened-stacks/issues/27)) ([3083e0f](https://github.com/marcstraube/hardened-stacks/commit/3083e0f43729208e6f1f77b6c861e0b29bd09080))
+
+
+### Bug Fixes
+
+* **authentik:** update to 2026.8.7 ([#31](https://github.com/marcstraube/hardened-stacks/issues/31)) ([ec7d010](https://github.com/marcstraube/hardened-stacks/commit/ec7d0102996766e11d31cda92171fe8f4b543f19))
+* **ci:** pin socket-proxy by digest and pick highest Forgejo release ([#30](https://github.com/marcstraube/hardened-stacks/issues/30)) ([0a82792](https://github.com/marcstraube/hardened-stacks/commit/0a827924c457ba6ff08d652e45d20ff69a69aac4))
+
 ## [2.1.0](https://github.com/marcstraube/hardened-stacks/compare/v2.0.0...v2.1.0) (2026-11-24)
 
 
