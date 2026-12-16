@@ -70,9 +70,12 @@ services:
         max-file: "3"
 
   activepieces:
-    image: activepieces/activepieces:0.93.0
+    image: activepieces/activepieces:0.94.0-hotfix.1
     container_name: activepieces
     restart: unless-stopped
+    # On stop, the worker waits for running flows: AP_FLOW_TIMEOUT_SECONDS
+    # (default 600) plus 105 s for shutting down the app
+    stop_grace_period: 705s
     security_opt:
       - no-new-privileges:true
     cap_drop:
