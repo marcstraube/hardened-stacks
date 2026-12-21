@@ -5,11 +5,11 @@ services:
   backrest:
     # Built locally from the upstream image plus rsync, see Dockerfile. Compose
     # builds it when the tag is missing, i.e. after a version bump.
-    image: hardened-stacks/backrest:v1.14.1
+    image: hardened-stacks/backrest:v1.15.1
     build:
       context: .
       args:
-        base_image: ghcr.io/garethgeorge/backrest:v1.14.1
+        base_image: ghcr.io/garethgeorge/backrest:v1.15.1
     container_name: backrest
     # restic stores the hostname in every snapshot
     hostname: backrest
