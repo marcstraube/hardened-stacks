@@ -112,7 +112,7 @@ services:
         max-file: "3"
 
   paperless:
-    image: ghcr.io/paperless-ngx/paperless-ngx:3.5.1
+    image: ghcr.io/paperless-ngx/paperless-ngx:3.6.2
     container_name: paperless
     restart: unless-stopped
     cap_drop:

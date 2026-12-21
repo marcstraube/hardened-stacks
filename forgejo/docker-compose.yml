@@ -41,7 +41,7 @@ services:
         max-file: "3"
 
   forgejo:
-    image: codeberg.org/forgejo/forgejo:17.0.2
+    image: codeberg.org/forgejo/forgejo:17.0.4
     container_name: forgejo
     restart: unless-stopped
     cap_drop:
